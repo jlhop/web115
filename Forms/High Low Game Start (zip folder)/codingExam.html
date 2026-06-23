@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amortization Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        #output {
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <p>Jensen Hopkins</p>
+    <p>Email: jlhopkins3@my.waketech.edu.com</p>
+    <p>Date: June 22, 2026</p>
+
+    <button id="Button1">Run Amortization Calculator</button>
+
+    <div id="output"></div>
+
+    <script>
+        document.getElementById("Button1").addEventListener("click", calculateMortgage);
+
+        function calculateMortgage() {
+
+            let loanAmount = parseFloat(prompt("Enter the loan amount (without commas):"));
+            let termYears = parseInt(prompt("Enter the loan term in years (15 or 30):"));
+
+            if (termYears !== 15 && termYears !== 30) {
+                alert("Loan term must be either 15 or 30 years.");
+                return;
+            }
+
+            const interestRate = 0.0575;
+            let monthlyPayment = (
+                ((interestRate / 12) * loanAmount) /
+                (1 - Math.pow(1 + (interestRate / 12), (termYears * -12)))
+            );
+
+            let termMonths = termYears * 12;
+
+            let totalInterest = (monthlyPayment * termMonths) - loanAmount;
+
+            let totalMortgageAmount = loanAmount + totalInterest;
+
+            let output = "";
+
+            output += "Mortgage Term: " + termYears + " years\n";
+            output += "Mortgage Interest Rate: " + (interestRate * 100).toFixed(2) + "%\n";
+            output += "Mortgage Amount (Loan + Interest): $" +
+                totalMortgageAmount.toFixed(2) + "\n";
+            output += "Total Interest Amount: $" +
+                totalInterest.toFixed(2) + "\n";
+            output += "Total Mortgage Amount: $" +
+                totalMortgageAmount.toFixed(2) + "\n";
+            output += "Monthly Payment: $" +
+                monthlyPayment.toFixed(2) + "\n\n";
+
+            output += "Amortization Schedule\n";
+            output += "---------------------\n";
+
+            let balance = totalMortgageAmount;
+
+            for (let month = 1; month <= termMonths; month++) {
+
+                balance = balance - monthlyPayment;
+
+                if (balance < 0) {
+                    balance = 0;
+                }
+
+                output += "Month " + month +
+                    " | Payment: $" + monthlyPayment.toFixed(2) +
+                    " | Balance: $" + balance.toFixed(2) + "\n";
+
+                if (balance === 0) {
+                    output += "\nThis is the Ending Amortization Calculator...\n";
+                    break;
+                }
+            }
+
+            document.getElementById("output").textContent = output;
+        }
+    </script>
+
+</body>
+</html>
